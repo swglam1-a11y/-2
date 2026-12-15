@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دوري المدارس – مجمع الفتح التعليمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- زخارف كرات قدم خفيفة في الخلفية والأطراف -->
+  <div class="bg-decorations" aria-hidden="true">
+    <svg class="corner-ball top-right" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.5"/>
+      <polygon points="50,28 68,41 61,62 39,62 32,41" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"/>
+      <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" stroke-width="2"/>
+      <line x1="68" y1="41" x2="92" y2="33" stroke="currentColor" stroke-width="2"/>
+      <line x1="61" y1="62" x2="77" y2="85" stroke="currentColor" stroke-width="2"/>
+      <line x1="39" y1="62" x2="23" y2="85" stroke="currentColor" stroke-width="2"/>
+      <line x1="32" y1="41" x2="8" y2="33" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <svg class="corner-ball bottom-left" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.5"/>
+      <polygon points="50,28 68,41 61,62 39,62 32,41" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"/>
+      <line x1="50" y1="28" x2="50" y2="4" stroke="currentColor" stroke-width="2"/>
+      <line x1="68" y1="41" x2="92" y2="33" stroke="currentColor" stroke-width="2"/>
+      <line x1="61" y1="62" x2="77" y2="85" stroke="currentColor" stroke-width="2"/>
+      <line x1="39" y1="62" x2="23" y2="85" stroke="currentColor" stroke-width="2"/>
+      <line x1="32" y1="41" x2="8" y2="33" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <svg class="corner-whistle" viewBox="0 0 120 80" fill="none">
+      <path d="M20 35 H65 A22 22 0 1 1 55 58 L35 48 H20 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="15" cy="41" r="6" stroke="currentColor" stroke-width="2"/>
+      <circle cx="72" cy="45" r="7" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- رأس الصفحة -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="org-badge">
+        <span class="badge-dot"></span>
+        <span>مجمع الفتح التعليمي</span>
+      </div>
+      <h1 class="site-title">دوري المدارس</h1>
+      <p class="hero-headline">البطولة المدرسية الرسمية لكرة القدم</p>
+      <p class="site-subtitle">منافسة تجمع الفرق وتصنع الأبطال</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- الصفحة الرئيسية: الفرق المشاركة -->
+    <section id="teams-section" class="view-section active" aria-labelledby="teams-heading">
+      <div class="section-header">
+        <h2 id="teams-heading" class="section-title">الفرق المشاركة</h2>
+        <p class="motto-badge">«أربعة فرق، منافسة واحدة»</p>
+      </div>
+
+      <div id="teams-grid" class="teams-grid" role="list">
+        <!-- تُولَّد بطاقات الفرق الأربعة تلقائيًا عبر script.js -->
+      </div>
+    </section>
+
+    <!-- قسم جدول المباريات (مخفي افتراضيًا) -->
+    <section id="schedule-section" class="view-section hidden" aria-labelledby="selected-team-name">
+      <div class="schedule-top-bar">
+        <button type="button" id="back-to-teams-btn" class="btn btn-outline">
+          <span aria-hidden="true">&#8594;</span>
+          <span>العودة إلى قائمة الفرق</span>
+        </button>
+
+        <div class="admin-trigger-wrapper">
+          <button type="button" id="toggle-admin-btn" class="btn btn-admin-toggle">
+            تفعيل وضع المسؤول
+          </button>
+        </div>
+      </div>
+
+      <!-- بطاقة معلومات الفريق المختار -->
+      <div class="team-banner-card">
+        <div class="team-banner-info">
+          <span class="banner-label">جدول مباريات الفريق</span>
+          <h2 id="selected-team-name" class="selected-team-title"></h2>
+          <div class="team-meta-pills">
+            <span class="meta-pill" id="selected-team-grade"></span>
+            <span class="meta-pill meta-pill-gold" id="selected-team-matches-count"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- لوحة تحكم المسؤول (مخفية تمامًا عن الزوار العاديين) -->
+      <div id="admin-toolbar" class="admin-toolbar hidden" role="region" aria-label="أدوات تحكم المسؤول">
+        <div class="admin-toolbar-header">
+          <div class="admin-status-indicator">
+            <span class="status-pulse"></span>
+            <strong>وضع المسؤول نشط</strong>
+            <span id="admin-mode-hint" class="mode-hint">يمكنك الآن تعديل خانات الجدول مباشرة ثم حفظ التغييرات.</span>
+          </div>
+          <div class="admin-actions">
+            <button type="button" id="save-changes-btn" class="btn btn-success">حفظ التغييرات</button>
+            <button type="button" id="edit-again-btn" class="btn btn-warning hidden">تعديل البيانات</button>
+            <button type="button" id="export-data-btn" class="btn btn-secondary">تصدير البيانات (JSON)</button>
+            <label for="import-data-input" class="btn btn-secondary file-label">
+              استيراد البيانات
+              <input type="file" id="import-data-input" accept=".json" hidden>
+            </label>
+          </div>
+        </div>
+        <p class="storage-notice">
+          ملاحظة تقنية: تُحفظ التعديلات محليًا في متصفح هذا الجهاز (localStorage). لمشاركة التحديثات مع جميع زوار الموقع على أجهزتهم، يمكنك تصدير ملف البيانات أو ربط الموقع مستقبلًا بقاعدة بيانات سحابية مشتركة.
+        </p>
+      </div>
+
+      <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- حاوية الجدول المتجاوبة -->
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="matches-table" id="matches-table">
+            <thead>
+              <tr>
+                <th class="col-num">رقم المباراة</th>
+                <th class="col-team">اسم الفريق</th>
+                <th class="col-opponent">الفريق المنافس</th>
+                <th class="col-date">اليوم والتاريخ</th>
+                <th class="col-time">الوقت</th>
+                <th class="col-score">النتيجة</th>
+                <th class="col-winner">الرابح</th>
+              </tr>
+            </thead>
+            <tbody id="matches-tbody">
+              <!-- تُولَّد صفوف المباريات تلقائيًا حسب عدد مباريات الفريق -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>مجمع الفتح التعليمي &copy; <span id="current-year"></span> – دوري المدارس</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
